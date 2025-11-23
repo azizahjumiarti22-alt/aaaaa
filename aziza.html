@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aziza Jumiarti</title>
+    
+    <!-- FIX: salah penulisan "fots" menjadi "fonts" -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+    </style>
+
+    <style>
+        :root {
+            --pastel-green: #D0F0C0; 
+            --light-green: #B9E7A2; 
+            --accent-color: #5A7F68; 
+            --text-color: #333;
+            --heading-font: 'Playfair Display', serif; 
+            --body-font: 'Poppins', sans-serif;      
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--pastel-green); 
+            font-family: var(--body-font);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        nav {
+            background-color: var(--accent-color);
+            padding: 15px 20px;
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 10px;
+            display: block;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            background-color: #79a184; 
+        }
+
+        .hero {
+            padding: 80px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-container {
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; 
+            border: 5px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            font-style: italic;
+            color: #555;
+        }
+
+        section {
+            padding: 50px 20px;
+            margin: 30px auto;
+            max-width: 1000px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .pendidikan-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 5px solid var(--light-green);
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .pendidikan-item h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        .pendidikan-item p {
+            margin: 5px 0;
+        }
+
+        .timeline-label {
+            font-style: italic;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .destinasi-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 20px;
+            border-bottom: 1px dashed var(--light-green);
+        }
+
+        .destinasi-item:last-child {
+            border-bottom: none;
+        }
+
+        .destinasi-item img {
+            width: 40%;
+            min-width: 300px; 
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .destinasi-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .destinasi-info {
+            width: 60%;
+        }
+
+        .hobi-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .hobi-item {
+            flex-basis: 30%;
+            padding: 20px;
+            border: 1px solid var(--light-green);
+            border-radius: 8px;
+            background-color: #FAFAF5;
+        }
+
+        .hobi-item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .galeri-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s;
+        }
+
+        .galeri-grid img:hover {
+            opacity: 0.8;
+        }
+
+        .jurnal-post {
+            border: 1px solid var(--light-green);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #FAFAF5;
+        }
+
+        #kontak ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#pendidikan">Edukasi</a></li>
+            <li><a href="#destinasi">Impian</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#jurnal">Perjalanan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="profile-container">
+            <img src="profil.jpg" alt="Foto Profil Saya" class="profile-photo">
+        </div>
+        <h1><i>Aziza Jumiarti</i></h1>
+        <p>Seorang yang mengubah rasa wanderlust menjadi tinta, dan destinasi impian menjadi paragraf pembuka</p>
+    </header>
+
+    <section id="tentang">
+        <h2>Tentang Saya</h2>
+        <p>
+            Saya adalah seseorang yang percaya bahwa hidup adalah sebuah buku tebal yang harus dibaca sampai halaman terakhir...
+        </p>
+        <p>Pada akhirnya, setiap kisah terindah harus dihidupkan, bukan hanya dibaca.</p>
+    </section>
+
+    <section id="pendidikan">
+        <h2>Riwayat Pendidikan</h2>
+
+        <div class="pendidikan-item">
+            <h3>SDN 9 Air Upas</h3>
+            <p class="timeline-label">Tahun: 2012–2018</p>
+            <p>Saya memulai perjalanan pendidikan dasar dengan penuh semangat...</p>
+        </div>
+
+        <div class="pendidikan-item">
+            <h3>SMPN 4 Ketapang</h3>
+            <p class="timeline-label">Tahun: 2018–2021</p>
+            <p>Di masa SMP, saya mulai menyukai pelajaran ilmu pengetahuan alam...</p>
+        </div>
+
+        <div class="pendidikan-item">
+            <h3>SMKN 1 Ketapang</h3>
+            <p class="timeline-label">Tahun: 2021–2024</p>
+            <p>Di SMK, saya mengambil jurusan yang semakin memperdalam minat saya...</p>
+        </div>
+
+        <div class="pendidikan-item">
+            <h3>Institut Laskar Fatmawati</h3>
+            <p class="timeline-label">Tahun: 2024–Sekarang</p>
+            <p>Perjalanan saya berlanjut ke dunia perkuliahan...</p>
+        </div>
+    </section>
+
+    <section id="destinasi">
+        <h2>Destinasi Impian</h2>
+
+        <div class="destinasi-item">
+            <img src="negaraArabSaudi.jpg" alt="Arab Saudi">
+            <div class="destinasi-info">
+                <h3>Arab Saudi</h3>
+                <p>Melihat Ka'bah adalah impian terbesar saya...</p>
+            </div>
+        </div>
+
+        <div class="destinasi-item reverse">
+            <img src="negaraSwiss.jpg" alt="Swiss">
+            <div class="destinasi-info">
+                <h3>Swiss</h3>
+                <p>Negeri indah yang penuh dengan pegunungan Alpen...</p>
+            </div>
+        </div>
+
+        <div class="destinasi-item">
+            <img src="negaraTokyo.jpg" alt="Tokyo">
+            <div class="destinasi-info">
+                <h3>Tokyo</h3>
+                <p>Kota modern yang memadukan teknologi dan tradisi...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <h2>Galeri Alam</h2>
+        <div class="galeri-grid">
+            <img src="pantai.jpg" alt="Pantai">
+            <img src="gunung.jpg" alt="Gunung">
+            <img src="langit.jpg" alt="Langit">
+            <img src="hujan.jpg" alt="Hujan">
+            <img src="airterjun.jpg" alt="Air Terjun">
+            <img src="alam.jpg" alt="Alam">
+        </div>
+    </section>
+
+    <section id="jurnal">
+        <h2>Perjalanan Hidup</h2>
+
+        <div class="jurnal-post">
+            <h3>Minat Membaca</h3>
+            <img src="membacanovel.jpg" width="100%">
+            <p>Saya menyukai dunia novel...</p>
+        </div>
+
+        <div class="jurnal-post">
+            <h3>Jalan-jalan / Jelajah Alam</h3>
+            <img src="jalan-jalan.jpg" width="100%">
+            <p>Berjalan ke tempat baru memberikan ketenangan bagi saya...</p>
+        </div>
+
+        <div class="jurnal-post">
+            <h3>Organisasi</h3>
+            <img src="organisasi.jpg" width="100%">
+            <p>Saya aktif dalam organisasi untuk meningkatkan kemampuan sosial...</p>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2>Kontak</h2>
+        <ul>
+            <li>Email: <b>azizajumiarti@gmail.com</b></li>
+            <li>Instagram: <b>@azizajj</b></li>
+            <li>Facebook: <b>Aziza J</b></li>
+        </ul>
+    </section>
+
+    <footer>
+        &copy; 2025 Aziza Jumiarti · Semua hak dilindungi
+    </footer>
+
+</body>
+</html>
